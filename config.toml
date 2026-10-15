@@ -42,6 +42,19 @@ enableRobotsTXT = true
     name = "CV"
     url = "/cv/"
     weight = 5
+  [[menu.main]]
+    name = "Notes"
+    url = "/notes/"
+    weight = 6
+
+# Paper notes live in github.com/varadVaidya/research-notes, checked out at notes-src/
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "notes-src/papers"
+    target = "content/notes"
 
 [markup]
   [markup.goldmark]

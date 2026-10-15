@@ -15,3 +15,6 @@ Thumbs.db
 
 # Node (if using any JS tools)
 node_modules/
+
+# Paper notes checkout (CI clones it; locally a symlink)
+notes-src
