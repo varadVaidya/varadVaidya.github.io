@@ -17,7 +17,7 @@
           <h2 class="post-card-title">{{ .Title }}</h2>
           {{ with .Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
           <div class="post-meta">
-            <span>LaTeX PDF{{ with .Params.pages }} · {{ . }} pages{{ end }}</span>
+            {{ if .Params.pdf_url }}<span>LaTeX PDF{{ with .Params.pages }} · {{ . }} pages{{ end }}</span>{{ else }}<span>Course Notes</span>{{ end }}
             {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">Updated {{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
           </div>
         </div>

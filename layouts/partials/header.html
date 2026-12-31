@@ -3,7 +3,9 @@
     <a href="/" class="site-title">{{ .Site.Title }}</a>
     <ul class="nav-links">
       {{- range .Site.Menus.main }}
-      {{- $show := or (ne .PageRef "/notes") (where site.RegularPages "Section" "notes") -}}
+      {{- $show := true -}}
+      {{- if eq .PageRef "/notes" }}{{ $show = gt (len (where site.RegularPages "Section" "notes")) 0 }}{{ end -}}
+      {{- if eq .PageRef "/blog" }}{{ $show = gt (len (where site.RegularPages "Section" "blog")) 0 }}{{ end -}}
       {{- if $show }}
       {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
       <li><a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
