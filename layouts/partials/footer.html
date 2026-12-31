@@ -10,25 +10,15 @@
   <p>&copy; {{ now.Year }} {{ .Site.Params.author }}. Built with <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a>.</p>
 </footer>
 <script>
-  (function () {
-    var btn = document.getElementById('theme-toggle');
-    if (btn) {
-      btn.addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('theme', next); } catch (e) {}
-      });
-    }
-    document.querySelectorAll('[data-copy-target]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var target = document.getElementById(button.getAttribute('data-copy-target'));
-        if (!target || !navigator.clipboard) return;
-        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
-          var prev = button.textContent;
-          button.textContent = 'Copied!';
-          setTimeout(function () { button.textContent = prev; }, 1600);
-        });
+  document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var target = document.getElementById(button.getAttribute('data-copy-target'));
+      if (!target || !navigator.clipboard) return;
+      navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+        var prev = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(function () { button.textContent = prev; }, 1600);
       });
     });
-  })();
+  });
 </script>

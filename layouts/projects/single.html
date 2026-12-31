@@ -1,13 +1,12 @@
 {{ define "main" }}
 <article class="single single-article">
   <header class="single-header">
-    {{ with .Params.venue }}<span class="venue-badge" style="margin-bottom:0.5rem;">{{ . }}</span>{{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
     <div class="meta-strip">
-      {{ with .Params.role }}<span><strong>Role:</strong> {{ . }}</span>{{ end }}
-      {{ if not .Date.IsZero }}<span><strong>Date:</strong> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></span>{{ end }}
-      {{ with .Params.metrics }}<span><strong>Highlights:</strong> {{ . }}</span>{{ end }}
+      {{ with .Params.venue }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.role }}<span>{{ . }}</span>{{ end }}
+      {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>{{ end }}
     </div>
     {{ with .Params.links }}
     <div class="action-links">

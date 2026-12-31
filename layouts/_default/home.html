@@ -21,29 +21,12 @@
     {{ .Content }}
   </div>
 
-  {{ with .Params.pillars }}
-  <section class="home-section">
-    <h2>Research Focus</h2>
-    <div class="pillars-grid">
-      {{ range . }}
-      <div class="pillar-card">
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-      </div>
-      {{ end }}
-    </div>
-  </section>
-  {{ end }}
-
   {{ with .Params.opensource }}
   <section class="home-section">
-    <h2>Open-Source Highlights</h2>
+    <h2>Open-Source</h2>
     <ul class="oss-list">
       {{ range . }}
-      <li>
-        <span><a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><strong>{{ .name }}</strong></a> — {{ .text }}</span>
-        {{ with .meta }}<span class="oss-meta">{{ . }}</span>{{ end }}
-      </li>
+      <li><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a> — {{ .text }}</li>
       {{ end }}
     </ul>
   </section>
@@ -52,10 +35,7 @@
   {{ with .Params.service }}
   <section class="home-section">
     <h2>Service</h2>
-    <p class="muted" style="margin:0;">Peer reviewer for:</p>
-    <div class="service-pills">
-      {{ range . }}<span class="service-pill">{{ . }}</span>{{ end }}
-    </div>
+    <p>{{ . }}</p>
   </section>
   {{ end }}
 

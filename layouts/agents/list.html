@@ -5,32 +5,27 @@
   {{ .Content }}
 
   {{ if .Pages }}
-  <div class="agent-grid">
+  <div class="post-grid">
     {{ range .Pages.ByDate.Reverse }}
     {{ $p := . }}
-    <article class="agent-card">
+    <article class="post-card">
       <a href="{{ .RelPermalink }}">
         {{ with $p.Params.media.poster }}
           {{ with $p.Resources.GetMatch . }}
-            {{ $thumb := .Resize "720x webp q82" }}
-            <div class="agent-card-media">
+            {{ $thumb := .Resize "520x webp q82" }}
+            <div class="post-thumb">
               <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.Title }}" loading="lazy">
             </div>
           {{ end }}
         {{ end }}
-        <div class="agent-card-body">
-          <div class="agent-card-top">
-            <span class="agent-cat">{{ $p.Params.category | default "build" }} · {{ $p.Date.Format "Jan 2006" }}</span>
-            {{ with $p.Params.status }}<span class="status-badge status-{{ . }}">{{ . }}</span>{{ end }}
+        <div class="post-card-body">
+          <h2 class="post-card-title">{{ $p.Title }}</h2>
+          {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
+          <div class="post-meta">
+            {{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2006" }}</time>{{ end }}
+            {{ with $p.Params.status }}<span>{{ . }}</span>{{ end }}
+            {{ with $p.Params.stack }}{{ range $i, $s := . }}{{ if lt $i 3 }}<span class="tag">{{ $s }}</span>{{ end }}{{ end }}{{ end }}
           </div>
-          <h2>{{ $p.Title }}</h2>
-          {{ with $p.Description }}<p>{{ . }}</p>{{ end }}
-          {{ with $p.Params.specs }}<div class="agent-specs">{{ . }}</div>{{ end }}
-          {{ with $p.Params.stack }}
-          <div class="stack-chips">
-            {{ range $i, $s := . }}{{ if lt $i 4 }}<span class="stack-chip">{{ $s }}</span>{{ end }}{{ end }}
-          </div>
-          {{ end }}
         </div>
       </a>
     </article>

@@ -4,17 +4,6 @@
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta name="author" content="{{ .Site.Params.author }}">
 
-<!-- Prevent dark-mode flash -->
-<script>
-  (function () {
-    try {
-      var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
-    } catch (e) {}
-  })();
-</script>
-
 <!-- SEO, Canonical, OpenGraph, Scholar & JSON-LD -->
 {{- partial "seo.html" . -}}
 

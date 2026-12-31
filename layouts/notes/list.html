@@ -8,21 +8,17 @@
   {{ .Content }}
 
   {{ if $coursePages }}
-  <h2 class="tier-heading">Foundation &amp; Course Notes (PDF)</h2>
+  <h2 class="tier-heading">Foundation &amp; Course Notes</h2>
   <div class="post-grid">
     {{ range $coursePages.ByDate.Reverse }}
     <article class="post-card">
       <a href="{{ .RelPermalink }}">
         <div class="post-card-body">
-          <div class="post-card-eyebrow">
-            <span class="venue-badge">LaTeX PDF</span>
-            {{ with .Params.pages }}<span class="muted" style="font-size:0.8rem;">{{ . }} pages</span>{{ end }}
-          </div>
           <h2 class="post-card-title">{{ .Title }}</h2>
           {{ with .Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
           <div class="post-meta">
+            <span>LaTeX PDF{{ with .Params.pages }} · {{ . }} pages{{ end }}</span>
             {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">Updated {{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
-            {{ with .Params.tags }}{{ range $i, $t := . }}{{ if lt $i 4 }}<span class="tag">{{ $t }}</span>{{ end }}{{ end }}{{ end }}
           </div>
         </div>
       </a>
@@ -38,15 +34,12 @@
     <article class="post-card">
       <a href="{{ .RelPermalink }}">
         <div class="post-card-body">
-          <div class="post-card-eyebrow">
-            {{ with .Params.track }}<span class="venue-badge">{{ . }}</span>{{ end }}
-            {{ with .Params.depth }}<span class="status-badge status-experiment">{{ . }}</span>{{ end }}
-          </div>
           <h2 class="post-card-title">{{ .Title }}</h2>
           {{ with .Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
           <div class="post-meta">
+            {{ with .Params.track }}<span>{{ . }}</span>{{ end }}
+            {{ with .Params.depth }}<span>{{ . }}</span>{{ end }}
             {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ end }}
-            {{ with .Params.tags }}{{ range $i, $t := . }}{{ if lt $i 3 }}<span class="tag">{{ $t }}</span>{{ end }}{{ end }}{{ end }}
           </div>
         </div>
       </a>

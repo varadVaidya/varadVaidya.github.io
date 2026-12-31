@@ -8,11 +8,11 @@
   {{ .Content }}
 
   {{ if $featured }}
-  <h2 class="tier-heading">Featured Research</h2>
+  <h2 class="tier-heading">Research</h2>
   <div class="post-grid">
     {{ range $featured.ByDate.Reverse }}
     {{ $p := . }}
-    <article class="post-card project-card project-card-featured">
+    <article class="post-card project-card">
       <a href="{{ .RelPermalink }}">
         {{ with $p.Params.hero.image }}
           {{ with $p.Resources.GetMatch . }}
@@ -21,15 +21,12 @@
           {{ end }}
         {{ end }}
         <div class="post-card-body">
-          <div class="post-card-eyebrow">
-            {{ with $p.Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
-            {{ with $p.Params.role }}<span class="muted" style="font-size:0.8rem;">{{ . }}</span>{{ end }}
-          </div>
           <h2 class="post-card-title">{{ $p.Title }}</h2>
           {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
-          {{ with $p.Params.metrics }}<p class="project-metrics">{{ . }}</p>{{ end }}
           <div class="post-meta">
-            {{ with $p.Params.tags }}{{ range $i, $tag := . }}{{ if lt $i 4 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}{{ end }}
+            {{ with $p.Params.venue }}<span>{{ . }}</span>{{ end }}
+            {{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006" }}</time>{{ end }}
+            {{ with $p.Params.tags }}{{ range $i, $tag := . }}{{ if lt $i 3 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}{{ end }}
           </div>
         </div>
       </a>
@@ -52,13 +49,10 @@
           {{ end }}
         {{ end }}
         <div class="post-card-body">
-          <div class="post-card-eyebrow">
-            {{ with $p.Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
-            {{ with $p.Params.status }}<span class="status-badge status-{{ . }}">{{ . }}</span>{{ end }}
-          </div>
           <h2 class="post-card-title">{{ $p.Title }}</h2>
           {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
           <div class="post-meta">
+            {{ with $p.Params.venue }}<span>{{ . }}</span>{{ end }}
             {{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006" }}</time>{{ end }}
             {{ with $p.Params.tags }}{{ range $i, $tag := . }}{{ if lt $i 3 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}{{ end }}
           </div>
@@ -74,10 +68,7 @@
     <summary>Earlier Undergraduate &amp; Coursework Projects</summary>
     <ul class="archive-list">
       {{ range $archive.ByDate.Reverse }}
-      <li>
-        <span><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> — <span class="muted">{{ .Description }}</span></span>
-        <span class="oss-meta">{{ .Date.Format "2006" }}</span>
-      </li>
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> — <span class="muted">{{ .Description }} ({{ .Date.Format "2006" }})</span></li>
       {{ end }}
     </ul>
   </details>

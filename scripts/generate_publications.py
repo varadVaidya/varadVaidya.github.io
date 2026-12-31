@@ -174,11 +174,7 @@ def format_entry_html(entry: dict) -> str:
     key_id = re.sub(r"[^a-zA-Z0-9_-]", "-", entry["key"])
 
     lines = ['<div class="pub-card">']
-    lines.append('  <div class="pub-header">')
-    lines.append(f'    <div class="pub-title">{title}</div>')
-    if abbr:
-        lines.append(f'    <span class="venue-badge">{abbr}</span>')
-    lines.append("  </div>")
+    lines.append(f'  <div class="pub-title">{title}</div>')
     lines.append(f'  <div class="pub-authors">{authors}</div>')
     if venue:
         lines.append(f'  <div class="pub-venue">{venue}, {year}</div>')

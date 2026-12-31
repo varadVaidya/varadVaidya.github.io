@@ -1,18 +1,18 @@
 {{ define "main" }}
 <article class="single single-article">
   <header class="single-header">
-    <div class="agent-card-top" style="justify-content:flex-start; gap:0.65rem;">
-      <span class="agent-cat">{{ .Params.category | default "build" }}</span>
-      {{ with .Params.status }}<span class="status-badge status-{{ . }}">{{ . }}</span>{{ end }}
-    </div>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
-    <div class="spec-grid">
-      <div><span class="spec-label">Updated</span>{{ .Date.Format "Jan 2006" }}</div>
-      {{ with .Params.status }}<div><span class="spec-label">Status</span>{{ . }}</div>{{ end }}
-      {{ with .Params.specs }}<div><span class="spec-label">Specs</span>{{ . }}</div>{{ end }}
-      {{ with .Params.stack }}<div><span class="spec-label">Stack</span>{{ delimit . ", " }}</div>{{ end }}
+    <div class="meta-strip">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">Updated {{ .Date.Format "Jan 2006" }}</time>
+      {{ with .Params.status }}<span>Status: {{ . }}</span>{{ end }}
+      {{ with .Params.specs }}<span>{{ . }}</span>{{ end }}
     </div>
+    {{ with .Params.stack }}
+    <div class="tags">
+      {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
     {{ with .Params.repo }}
     <div class="action-links">
       <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Repository</a>
