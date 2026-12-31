@@ -232,7 +232,7 @@ def generate_publications_md(entries: list[dict]) -> str:
         "",
         '<div class="publications-page">',
         "",
-        '<p class="muted" style="margin-top:0;">For the complete publication record, see <a href="https://scholar.google.com/citations?user=qc6CJjYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>',
+        '<p class="muted" style="margin-top:0;">For the complete publication record, see <a href="https://scholar.google.com/citations?user=nttnWXQAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>',
         "",
     ]
 

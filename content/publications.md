@@ -8,7 +8,7 @@ description: "Selected peer-reviewed publications and academic preprints"
 
 <div class="publications-page">
 
-<p class="muted" style="margin-top:0;">For the complete publication record, see <a href="https://scholar.google.com/citations?user=qc6CJjYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
+<p class="muted" style="margin-top:0;">For the complete publication record, see <a href="https://scholar.google.com/citations?user=nttnWXQAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</p>
 
 <div class="pub-year">2025</div>
 
