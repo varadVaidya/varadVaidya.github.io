@@ -8,6 +8,7 @@ specs: "2.5\" to 13\" frames · modal & vibration sweeps"
 media:
   poster: "hero.png"
 description: "A family of research quadrotor airframes (2.5\" to 13\") authored as parametric code with structural FEA and flex-vs-rate-gain analysis."
+draft: true
 ---
 
 ## Overview

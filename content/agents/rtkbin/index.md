@@ -8,6 +8,7 @@ specs: "148 g (v2, down from 317 g) · 3S2P 21700 · RTCM3 UDP 13320"
 media:
   poster: "hero.png"
 description: "Parametric tripod-strapped RTK base station with a slide-out 3S pack, WiFi RTCM3 streaming, web UI, and OTA rollback."
+draft: true
 ---
 
 ## Overview

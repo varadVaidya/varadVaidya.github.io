@@ -8,6 +8,7 @@ specs: "GEPRC TAKER H743 Mini · Holybro Kakute H7 Mini"
 media:
   poster: "hero.png"
 description: "Agent-assisted PX4 v1.18 board target creation and pin-map verification for the GEPRC TAKER H743 Mini flight controller."
+draft: true
 ---
 
 ## Overview
