@@ -1,12 +1,20 @@
-<header>
-  <nav>
+<header class="site-header">
+  <nav aria-label="Main navigation">
     <a href="/" class="site-title">{{ .Site.Title }}</a>
-    <ul class="nav-links">
-      {{- range .Site.Menus.main }}
-      {{- if or (ne .URL "/notes/") (where site.RegularPages "Section" "notes") }}
-      <li><a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a></li>
-      {{- end }}
-      {{- end }}
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        {{- range .Site.Menus.main }}
+        {{- $show := or (ne .PageRef "/notes") (where site.RegularPages "Section" "notes") -}}
+        {{- if $show }}
+        {{- $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) -}}
+        <li><a href="{{ .URL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-icon-light" aria-hidden="true">☀</span>
+        <span class="theme-icon-dark" aria-hidden="true">☾</span>
+      </button>
+    </div>
   </nav>
 </header>

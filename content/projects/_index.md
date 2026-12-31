@@ -1,4 +1,4 @@
 ---
 title: "Projects"
-description: "A collection of projects I've worked on. This section is still under construction. Please check my CV for projects I am proud of :)"
+description: "Selected research projects, open-source contributions, and robotics systems."
 ---

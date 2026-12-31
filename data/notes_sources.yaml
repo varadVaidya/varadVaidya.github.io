@@ -1,0 +1,15 @@
+# Opt-in allowlist for external LaTeX note PDFs pulled from GitHub Releases.
+# ONLY entries with publish: true are fetched and rendered under /notes/courses/<slug>/.
+# Anything not listed here (private repos, drafts, question banks, third-party notes)
+# is structurally excluded from the website build.
+
+sources:
+  - slug: "maths-foundations"
+    title: "Mathematical Foundations for Robotics & Control"
+    description: "Self-contained PhD refresher covering linear algebra, probability & estimation, SO(3)/SE(3) rotations, rigid-body dynamics, and matrix calculus."
+    repo: "varadVaidya/maths-foundation-notes"
+    asset: "maths-foundations.pdf"
+    pages: 89
+    tags: ["linear-algebra", "probability", "SO3", "calculus"]
+    attribution: "Original self-contained notes by Varad Vaidya."
+    publish: true

@@ -1,0 +1,47 @@
+{{ define "main" }}
+<article class="single single-article">
+  <header class="single-header">
+    {{ if .Params.pdf_url }}
+      <span class="venue-badge" style="margin-bottom:0.45rem;">LaTeX PDF{{ with .Params.pages }} · {{ . }} pp.{{ end }}</span>
+    {{ else if .Params.track }}
+      <span class="venue-badge" style="margin-bottom:0.45rem;">{{ .Params.track }}{{ with .Params.week }} · Week {{ . }}{{ end }}</span>
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    <div class="meta-strip">
+      {{ if not .Date.IsZero }}<span><strong>Updated:</strong> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></span>{{ end }}
+      {{ with .Params.attribution }}<span>{{ . }}</span>{{ end }}
+      {{ with .Params.paper }}<span><strong>Paper:</strong> {{ . }}</span>{{ end }}
+    </div>
+    <div class="action-links">
+      {{ with .Params.pdf_url }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Open PDF</a>
+      <a href="{{ . }}" download>Download PDF</a>
+      {{ end }}
+      {{ with .Params.source_repo }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">LaTeX Source</a>
+      {{ end }}
+      {{ with .Params.link }}
+      <a href="{{ . }}" target="_blank" rel="noopener noreferrer">Paper Link</a>
+      {{ end }}
+    </div>
+    {{ with .Params.tags }}
+    <div class="tags">
+      {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="content single-content">
+    {{ .Content }}
+
+    {{ with .Params.pdf_url }}
+    <div class="pdf-frame-wrap">
+      <object data="{{ . }}" type="application/pdf" class="pdf-frame">
+        <p style="padding:1rem;">Your browser does not support inline PDF previews. <a href="{{ . }}">Download the PDF here</a>.</p>
+      </object>
+    </div>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

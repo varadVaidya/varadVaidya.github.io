@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{- $featured := where .Pages "Params.tier" "featured" -}}
+{{- $systems := where .Pages "Params.tier" "systems" -}}
+{{- $archive := where .Pages "Params.tier" "archive" -}}
+<section class="list-page">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+  {{ .Content }}
+
+  {{ if $featured }}
+  <h2 class="tier-heading">Featured Research</h2>
+  <div class="post-grid">
+    {{ range $featured.ByDate.Reverse }}
+    {{ $p := . }}
+    <article class="post-card project-card project-card-featured">
+      <a href="{{ .RelPermalink }}">
+        {{ with $p.Params.hero.image }}
+          {{ with $p.Resources.GetMatch . }}
+            {{ $thumb := .Resize "640x webp q82" }}
+            <div class="post-thumb"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.Params.hero.alt | default $p.Title }}" loading="lazy"></div>
+          {{ end }}
+        {{ end }}
+        <div class="post-card-body">
+          <div class="post-card-eyebrow">
+            {{ with $p.Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
+            {{ with $p.Params.role }}<span class="muted" style="font-size:0.8rem;">{{ . }}</span>{{ end }}
+          </div>
+          <h2 class="post-card-title">{{ $p.Title }}</h2>
+          {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
+          {{ with $p.Params.metrics }}<p class="project-metrics">{{ . }}</p>{{ end }}
+          <div class="post-meta">
+            {{ with $p.Params.tags }}{{ range $i, $tag := . }}{{ if lt $i 4 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}{{ end }}
+          </div>
+        </div>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ if $systems }}
+  <h2 class="tier-heading">Open-Source &amp; Robotics Systems</h2>
+  <div class="post-grid">
+    {{ range $systems.ByDate.Reverse }}
+    {{ $p := . }}
+    <article class="post-card project-card">
+      <a href="{{ .RelPermalink }}">
+        {{ with $p.Params.hero.image }}
+          {{ with $p.Resources.GetMatch . }}
+            {{ $thumb := .Resize "520x webp q82" }}
+            <div class="post-thumb"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.Params.hero.alt | default $p.Title }}" loading="lazy"></div>
+          {{ end }}
+        {{ end }}
+        <div class="post-card-body">
+          <div class="post-card-eyebrow">
+            {{ with $p.Params.venue }}<span class="venue-badge">{{ . }}</span>{{ end }}
+            {{ with $p.Params.status }}<span class="status-badge status-{{ . }}">{{ . }}</span>{{ end }}
+          </div>
+          <h2 class="post-card-title">{{ $p.Title }}</h2>
+          {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
+          <div class="post-meta">
+            {{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006" }}</time>{{ end }}
+            {{ with $p.Params.tags }}{{ range $i, $tag := . }}{{ if lt $i 3 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}{{ end }}
+          </div>
+        </div>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ if $archive }}
+  <details class="archive-details" open>
+    <summary>Earlier Undergraduate &amp; Coursework Projects</summary>
+    <ul class="archive-list">
+      {{ range $archive.ByDate.Reverse }}
+      <li>
+        <span><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a> — <span class="muted">{{ .Description }}</span></span>
+        <span class="oss-meta">{{ .Date.Format "2006" }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </details>
+  {{ end }}
+</section>
+{{ end }}

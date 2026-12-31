@@ -1,0 +1,113 @@
+{{- $title := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+{{- $description := .Description | default .Site.Params.description -}}
+{{- $canonical := .Permalink -}}
+{{- $ogImage := "" -}}
+{{- with .Params.hero -}}
+  {{- with .image -}}
+    {{- with $.Resources.GetMatch . -}}
+      {{- $ogImage = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- else with .Params.media -}}
+  {{- with .poster -}}
+    {{- with $.Resources.GetMatch . -}}
+      {{- $ogImage = .Permalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- else with .Params.image -}}
+  {{- $ogImage = . | absURL -}}
+{{- end -}}
+{{- if not $ogImage -}}
+  {{- $ogImage = "img/prof_pic.jpg" | absURL -}}
+{{- end -}}
+
+<link rel="canonical" href="{{ $canonical }}">
+
+<!-- OpenGraph -->
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $ogImage }}">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="{{ if .IsHome }}summary{{ else }}summary_large_image{{ end }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+{{- with .Site.Params.twitter }}
+<meta name="twitter:site" content="@{{ . }}">
+{{- end }}
+
+<!-- Google Scholar citation_* tags -->
+{{- with .Params.citation }}
+<meta name="citation_title" content="{{ .title | default $.Title }}">
+{{- range .authors }}
+<meta name="citation_author" content="{{ . }}">
+{{- end }}
+{{- with .date }}<meta name="citation_publication_date" content="{{ . }}">{{ end }}
+{{- with .venue }}<meta name="citation_conference_title" content="{{ . }}">{{ end }}
+{{- with .journal }}<meta name="citation_journal_title" content="{{ . }}">{{ end }}
+{{- with .arxiv }}<meta name="citation_arxiv_id" content="{{ . }}">{{ end }}
+{{- with .doi }}<meta name="citation_doi" content="{{ . }}">{{ end }}
+{{- with .pdf }}<meta name="citation_pdf_url" content="{{ . | absURL }}">{{ end }}
+{{- end }}
+
+<!-- JSON-LD Structured Data -->
+{{- if .IsHome }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ .Site.Params.author | jsonify }},
+  "url": {{ .Site.BaseURL | jsonify }},
+  "email": {{ printf "mailto:%s" .Site.Params.email | jsonify }},
+  "image": {{ "img/prof_pic.jpg" | absURL | jsonify }},
+  "jobTitle": "PhD Student in Cyber-Physical Systems",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Robert Bosch Center for Cyber-Physical Systems (RBCCPS), Indian Institute of Science (IISc) Bengaluru",
+    "url": "https://cps.iisc.ac.in/"
+  },
+  "alumniOf": {
+    "@type": "Organization",
+    "name": "Visvesvaraya National Institute of Technology (VNIT), Nagpur"
+  },
+  "sameAs": [
+    {{ printf "https://github.com/%s" .Site.Params.github | jsonify }},
+    {{ printf "https://linkedin.com/in/%s" .Site.Params.linkedin | jsonify }},
+    {{ printf "https://scholar.google.com/citations?user=%s" .Site.Params.scholar | jsonify }},
+    {{ printf "https://twitter.com/%s" .Site.Params.twitter | jsonify }}
+  ],
+  "knowsAbout": [
+    "Dynamics-Invariant Control",
+    "Quadrotor Control",
+    "Reinforcement Learning",
+    "Optimal Control",
+    "Aerial Robotics"
+  ]
+}
+</script>
+{{- else if .Params.citation }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": {{ (.Params.citation.title | default .Title) | jsonify }},
+  "url": {{ $canonical | jsonify }},
+  "datePublished": {{ (.Params.citation.date | default (.Date.Format "2006-01-02")) | jsonify }},
+  "author": [
+    {{- range $i, $a := .Params.citation.authors }}{{ if $i }},{{ end }}
+    { "@type": "Person", "name": {{ $a | jsonify }} }
+    {{- end }}
+  ]
+  {{- with .Params.citation.venue }},
+  "isPartOf": { "@type": "Event", "name": {{ . | jsonify }} }
+  {{- end }}
+  {{- with .Params.citation.doi }},
+  "identifier": {{ printf "https://doi.org/%s" . | jsonify }}
+  {{- end }}
+}
+</script>
+{{- end }}

@@ -1,10 +1,34 @@
 <footer>
   <div class="social-links">
     {{ with .Site.Params.email }}<a href="mailto:{{ . }}" title="Email">Email</a>{{ end }}
-    {{ with .Site.Params.github }}<a href="https://github.com/{{ . }}" target="_blank" title="GitHub">GitHub</a>{{ end }}
-    {{ with .Site.Params.linkedin }}<a href="https://linkedin.com/in/{{ . }}" target="_blank" title="LinkedIn">LinkedIn</a>{{ end }}
-    {{ with .Site.Params.scholar }}<a href="https://scholar.google.com/citations?user={{ . }}" target="_blank" title="Google Scholar">Scholar</a>{{ end }}
-    {{ with .Site.Params.twitter }}<a href="https://twitter.com/{{ . }}" target="_blank" title="Twitter">Twitter</a>{{ end }}
+    {{ with .Site.Params.github }}<a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer" title="GitHub">GitHub</a>{{ end }}
+    {{ with .Site.Params.linkedin }}<a href="https://linkedin.com/in/{{ . }}" target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>{{ end }}
+    {{ with .Site.Params.scholar }}<a href="https://scholar.google.com/citations?user={{ . }}" target="_blank" rel="noopener noreferrer" title="Google Scholar">Scholar</a>{{ end }}
+    {{ with .Site.Params.twitter }}<a href="https://twitter.com/{{ . }}" target="_blank" rel="noopener noreferrer" title="Twitter">Twitter</a>{{ end }}
+    <a href="{{ "index.xml" | relURL }}" title="RSS Feed">RSS</a>
   </div>
-  <p>&copy; {{ now.Year }} {{ .Site.Params.author }}. Built with <a href="https://gohugo.io" target="_blank">Hugo</a>.</p>
+  <p>&copy; {{ now.Year }} {{ .Site.Params.author }}. Built with <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a>.</p>
 </footer>
+<script>
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    }
+    document.querySelectorAll('[data-copy-target]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var target = document.getElementById(button.getAttribute('data-copy-target'));
+        if (!target || !navigator.clipboard) return;
+        navigator.clipboard.writeText(target.textContent.trim()).then(function () {
+          var prev = button.textContent;
+          button.textContent = 'Copied!';
+          setTimeout(function () { button.textContent = prev; }, 1600);
+        });
+      });
+    });
+  })();
+</script>

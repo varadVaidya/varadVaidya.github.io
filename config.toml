@@ -1,14 +1,15 @@
-baseURL = "https://varadVaidya.github.io/"
-languageCode = "en-us"
+baseURL = "https://varadvaidya.github.io/"
+locale = "en-us"
 title = "Varad Vaidya"
 
 # Disable unused features for simplicity
 disableKinds = ["taxonomy", "term"]
 enableRobotsTXT = true
+enableGitInfo = true
 
 [params]
   author = "Varad Vaidya"
-  description = "PhD student at RBCCPS, IISc Bangalore"
+  description = "PhD student in Cyber-Physical Systems at RBCCPS, IISc Bengaluru. Dynamics-invariant control, reinforcement learning, and agile aerial robotics."
 
   # Analytics
   googleAnalytics = "G-MZC7H112MS"
@@ -24,28 +25,32 @@ enableRobotsTXT = true
 [menu]
   [[menu.main]]
     name = "About"
-    url = "/"
+    pageRef = "/"
     weight = 1
   [[menu.main]]
-    name = "Blog"
-    url = "/blog/"
+    name = "Projects"
+    pageRef = "/projects"
     weight = 2
   [[menu.main]]
-    name = "Projects"
-    url = "/projects/"
+    name = "Agents"
+    pageRef = "/agents"
     weight = 3
   [[menu.main]]
     name = "Publications"
-    url = "/publications/"
+    pageRef = "/publications"
     weight = 4
   [[menu.main]]
-    name = "CV"
-    url = "/cv/"
+    name = "Notes"
+    pageRef = "/notes"
     weight = 5
   [[menu.main]]
-    name = "Notes"
-    url = "/notes/"
+    name = "Blog"
+    pageRef = "/blog"
     weight = 6
+  [[menu.main]]
+    name = "CV"
+    pageRef = "/cv"
+    weight = 7
 
 # Paper notes live in github.com/varadVaidya/research-notes, checked out at notes-src/
 [module]
@@ -54,7 +59,7 @@ enableRobotsTXT = true
     target = "content"
   [[module.mounts]]
     source = "notes-src/papers"
-    target = "content/notes"
+    target = "content/notes/papers"
 
 [markup]
   [markup.goldmark]

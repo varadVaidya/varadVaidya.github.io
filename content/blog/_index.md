@@ -1,4 +1,4 @@
 ---
 title: "Blog"
-description: "Notes, thoughts, and explorations. Still in construction."
+description: "Notes, thoughts, and technical explorations."
 ---

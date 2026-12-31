@@ -7,9 +7,10 @@ resources/
 .DS_Store
 Thumbs.db
 
-# IDE
+# IDE / Agent local state
 .idea/
 .vscode/
+.claude/
 *.swp
 *.swo
 
@@ -18,3 +19,7 @@ node_modules/
 
 # Paper notes checkout (CI clones it; locally a symlink)
 notes-src
+
+# Dynamically fetched note PDFs & generated course pages (from data/notes_sources.yaml)
+static/notes/pdfs/
+content/notes/courses/_generated/

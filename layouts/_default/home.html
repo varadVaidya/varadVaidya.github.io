@@ -7,6 +7,13 @@
     <div class="profile-info">
       <h1>{{ .Site.Params.author }}</h1>
       {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+      <div class="profile-links">
+        {{ with .Site.Params.email }}<a href="mailto:{{ . }}">Email</a> ·{{ end }}
+        {{ with .Site.Params.scholar }}<a href="https://scholar.google.com/citations?user={{ . }}" target="_blank" rel="noopener noreferrer">Scholar</a> ·{{ end }}
+        {{ with .Site.Params.github }}<a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a> ·{{ end }}
+        {{ with .Site.Params.linkedin }}<a href="https://linkedin.com/in/{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·{{ end }}
+        <a href="/cv/">CV</a>
+      </div>
     </div>
   </div>
 
@@ -14,8 +21,46 @@
     {{ .Content }}
   </div>
 
+  {{ with .Params.pillars }}
+  <section class="home-section">
+    <h2>Research Focus</h2>
+    <div class="pillars-grid">
+      {{ range . }}
+      <div class="pillar-card">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  {{ with .Params.opensource }}
+  <section class="home-section">
+    <h2>Open-Source Highlights</h2>
+    <ul class="oss-list">
+      {{ range . }}
+      <li>
+        <span><a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><strong>{{ .name }}</strong></a> — {{ .text }}</span>
+        {{ with .meta }}<span class="oss-meta">{{ . }}</span>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with .Params.service }}
+  <section class="home-section">
+    <h2>Service</h2>
+    <p class="muted" style="margin:0;">Peer reviewer for:</p>
+    <div class="service-pills">
+      {{ range . }}<span class="service-pill">{{ . }}</span>{{ end }}
+    </div>
+  </section>
+  {{ end }}
+
   {{ if .Params.show_news }}
-  <section class="news-section">
+  <section class="home-section news-section">
     <h2>News</h2>
     <ul class="news-list">
       {{ range .Params.news }}

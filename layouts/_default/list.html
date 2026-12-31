@@ -9,16 +9,16 @@
   <div class="post-grid">
     {{ range .Pages.ByDate.Reverse }}
     {{ $p := . }}
-    <article class="post-card {{ if eq .Section " projects" }}project-card{{ end }}">
-      <a href="{{ .Permalink }}">
+    <article class="post-card {{ if eq .Section "projects" }}project-card{{ end }}">
+      <a href="{{ .RelPermalink }}">
         {{ with $p.Params.image }}
-        <div class="post-thumb"><img src="{{ . }}" alt="{{ $p.Title }}"></div>
+        <div class="post-thumb"><img src="{{ . }}" alt="{{ $p.Title }}" loading="lazy"></div>
         {{ end }}
         <div class="post-card-body">
-          <h3 class="post-card-title">{{ $p.Title }}</h3>
+          <h2 class="post-card-title">{{ $p.Title }}</h2>
           {{ with $p.Description }}<p class="post-card-excerpt">{{ . }}</p>{{ end }}
           <div class="post-meta">
-            {{ if $p.Date }}<time>{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ end }}
+            {{ if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>{{ end }}
             {{ with $p.Params.tags }}
             {{ range $i, $tag := . }}{{ if lt $i 3 }}<span class="tag">{{ $tag }}</span>{{ end }}{{ end }}
             {{ end }}

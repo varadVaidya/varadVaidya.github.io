@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="list-page">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+  {{ .Content }}
+
+  {{ if .Pages }}
+  <div class="agent-grid">
+    {{ range .Pages.ByDate.Reverse }}
+    {{ $p := . }}
+    <article class="agent-card">
+      <a href="{{ .RelPermalink }}">
+        {{ with $p.Params.media.poster }}
+          {{ with $p.Resources.GetMatch . }}
+            {{ $thumb := .Resize "720x webp q82" }}
+            <div class="agent-card-media">
+              <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.Title }}" loading="lazy">
+            </div>
+          {{ end }}
+        {{ end }}
+        <div class="agent-card-body">
+          <div class="agent-card-top">
+            <span class="agent-cat">{{ $p.Params.category | default "build" }} · {{ $p.Date.Format "Jan 2006" }}</span>
+            {{ with $p.Params.status }}<span class="status-badge status-{{ . }}">{{ . }}</span>{{ end }}
+          </div>
+          <h2>{{ $p.Title }}</h2>
+          {{ with $p.Description }}<p>{{ . }}</p>{{ end }}
+          {{ with $p.Params.specs }}<div class="agent-specs">{{ . }}</div>{{ end }}
+          {{ with $p.Params.stack }}
+          <div class="stack-chips">
+            {{ range $i, $s := . }}{{ if lt $i 4 }}<span class="stack-chip">{{ $s }}</span>{{ end }}{{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,53 @@
+{{ define "main" }}
+<article class="single single-article">
+  <header class="single-header">
+    {{ with .Params.venue }}<span class="venue-badge" style="margin-bottom:0.5rem;">{{ . }}</span>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+    <div class="meta-strip">
+      {{ with .Params.role }}<span><strong>Role:</strong> {{ . }}</span>{{ end }}
+      {{ if not .Date.IsZero }}<span><strong>Date:</strong> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time></span>{{ end }}
+      {{ with .Params.metrics }}<span><strong>Highlights:</strong> {{ . }}</span>{{ end }}
+    </div>
+    {{ with .Params.links }}
+    <div class="action-links">
+      {{ with .doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">DOI</a>{{ end }}
+      {{ with .arxiv }}<a href="https://arxiv.org/abs/{{ . }}" target="_blank" rel="noopener noreferrer">arXiv</a>{{ end }}
+      {{ with .paper }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Paper</a>{{ end }}
+      {{ with .report }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Report</a>{{ end }}
+      {{ with .code }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Code</a>{{ end }}
+      {{ with .pr }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Upstream PR</a>{{ end }}
+      {{ with .video }}<a href="{{ . }}" target="_blank" rel="noopener noreferrer">Video</a>{{ end }}
+    </div>
+    {{ end }}
+    {{ with .Params.tags }}
+    <div class="tags">
+      {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="content single-content">
+    {{ with .Params.hero.youtube }}
+    <div class="video-embed">
+      <iframe src="https://www.youtube.com/embed/{{ . }}" title="{{ $.Title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+    {{ else with .Params.hero.image }}
+      {{ with $.Resources.GetMatch . }}
+        {{ $img := .Resize "1200x webp q85" }}
+        <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.hero.alt | default $.Title }}">
+      {{ end }}
+    {{ end }}
+
+    {{ .Content }}
+
+    {{ with .Params.bibtex }}
+    <h2>Citation</h2>
+    <div class="bibtex-box">
+      <button type="button" class="copy-btn" data-copy-target="project-bibtex">Copy</button>
+      <pre id="project-bibtex"><code>{{ . }}</code></pre>
+    </div>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
