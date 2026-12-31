@@ -6,14 +6,7 @@
     {{ end }}
     <div class="profile-info">
       <h1>{{ .Site.Params.author }}</h1>
-      {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
-      <div class="profile-links">
-        {{ with .Site.Params.email }}<a href="mailto:{{ . }}">Email</a> ·{{ end }}
-        {{ with .Site.Params.scholar }}<a href="https://scholar.google.com/citations?user={{ . }}" target="_blank" rel="noopener noreferrer">Scholar</a> ·{{ end }}
-        {{ with .Site.Params.github }}<a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a> ·{{ end }}
-        {{ with .Site.Params.linkedin }}<a href="https://linkedin.com/in/{{ . }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·{{ end }}
-        <a href="/cv/">CV</a>
-      </div>
+      {{ with .Params.subtitle_lines }}<p class="subtitle">{{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}</p>{{ else }}{{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}{{ end }}
     </div>
   </div>
 

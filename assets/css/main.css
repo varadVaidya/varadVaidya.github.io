@@ -166,15 +166,8 @@ p {
 
 .profile-info .subtitle {
   color: var(--color-text-light);
-  margin: 0 0 0.6rem;
-}
-
-.profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  font-size: 0.92rem;
-  color: var(--color-text-light);
+  margin: 0;
+  line-height: 1.5;
 }
 
 .home-section {
@@ -744,10 +737,6 @@ footer p {
     flex-direction: column;
     align-items: center;
     text-align: center;
-  }
-
-  .profile-links {
-    justify-content: center;
   }
 
   .profile-image {

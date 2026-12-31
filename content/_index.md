@@ -1,7 +1,10 @@
 ---
 title: "About"
 image: "/img/prof_pic.jpg"
-subtitle: "PhD Student in Cyber-Physical Systems · RBCCPS, IISc Bengaluru"
+subtitle_lines:
+  - "PhD Student in Cyber-Physical Systems"
+  - "RBCCPS"
+  - "IISc Bengaluru"
 opensource:
   - name: "google-deepmind/mujoco_menagerie"
     url: "https://github.com/google-deepmind/mujoco_menagerie/pull/46"
